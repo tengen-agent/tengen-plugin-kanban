@@ -16,9 +16,7 @@
 		"jsx": "react-jsx",
 		"jsxImportSource": "react",
 		"noEmit": true,
-		"types": [
-			"node"
-		]
+		"types": ["node", "vite/client"]
 	},
 	"include": [
 		"src/**/*.ts",

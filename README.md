@@ -61,18 +61,16 @@ content 都必须补挂 `data-tengen-plugin-root="kanban"`**（沿用 content-cr
 
 ```bash
 # 在仓库根安装
-bun install
+pnpm install --frozen-lockfile
 
-cd packages/plugins/externals/kanban
-bunx tsc --noEmit     # 类型
-bunx vitest --run     # 单测
-bunx vite build       # 产出 dist/ 与 release/kanban-<version>.zip
+pnpm run check     # 类型
+pnpm run test     # 单测
+pnpm run build       # 产出 dist/ 与 release/kanban-<version>.tengenpkg
 
-# 在 Desktop 的插件管理里安装 release/kanban-<version>.zip
+# 在 Desktop 的插件管理里安装 release/kanban-<version>.tengenpkg
 ```
 
-修改 SDK（`packages/plugins/plugin-sdk`）后需要先在 SDK 目录跑一次 `bun run build`，
-本插件按 `dist` 解析类型。
+SDK 使用 npm 公开版本，由当前仓库的 pnpm 锁文件固定。
 
 ## 权限
 
